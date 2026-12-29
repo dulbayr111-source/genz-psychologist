@@ -27,7 +27,7 @@ function Procedure({ item }: { item: SpssProcedure }) {
   </details>;
 }
 
-function ResearchDialog({ item, index, onClose }: { item: ResearchTopic; index: number; onClose: () => void }) {
+export function ResearchDialog({ item, index, onClose }: { item: ResearchTopic; index: number; onClose: () => void }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const Icon = item.icon;
   useEffect(() => {

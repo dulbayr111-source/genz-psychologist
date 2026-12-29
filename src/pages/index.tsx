@@ -6,8 +6,10 @@ import { FilmLibrary } from "../components/film-library";
 import { AccountButton } from "../components/account";
 import { Home } from "../components/home";
 import { News } from "../components/news";
-import { Research } from "../components/research";
+import { Research, ResearchDialog } from "../components/research";
 import { organization } from "../data/organization";
+import { StudyPlan } from "../components/study-plan";
+import { researchTopics } from "../data/research";
 import { Theories } from "../components/theories";
 import { countTheories, theorySets } from "../data/theories";
 
@@ -22,7 +24,7 @@ const moods = [
 // Нүүр ба гурван үндсэн хэсэг. anchors нь тухайн хэсэгт хамаарах холбоосууд.
 const views = [
   { id: "home", label: "Нүүр", hint: "Бидний тухай", icon: House, anchors: ["home", "about", "membership"] },
-  { id: "theory", label: "Онол, практик", hint: "12 модуль, онол, дасгал", icon: Brain, anchors: ["theory", "mood", "modules"] },
+  { id: "theory", label: "Онол, практик", hint: "Хөтөлбөр, модуль, онол", icon: Brain, anchors: ["theory", "mood", "study", "modules"] },
   { id: "research", label: "Судалгаа", hint: "Арга зүй, SPSS, хэрэгсэл", icon: Microscope, anchors: ["research"] },
   { id: "knowledge", label: "Танин мэдэхүй", hint: "Мэдээ, ном, кино", icon: Globe, anchors: ["knowledge", "news", "books", "book-search", "films", "film-search"] },
 ] as const;
@@ -110,10 +112,12 @@ export default function Index() {
   const view = useView();
   const [selectedMood, setSelectedMood] = useState<number | null>(null);
   const [openModule, setOpenModule] = useState<number | null>(null);
+  const [openTopic, setOpenTopic] = useState<number | null>(null);
   const opener = useRef<HTMLButtonElement | null>(null);
   const mood = selectedMood !== null ? moods[selectedMood] : null;
   const close = () => {
     setOpenModule(null);
+    setOpenTopic(null);
     requestAnimationFrame(() => opener.current?.focus({ preventScroll: true }));
   };
   return (
@@ -132,12 +136,13 @@ export default function Index() {
               <div className="hero-label"><span /> ИХ СУРГУУЛИЙН ОЮУТНУУДАД <span /></div>
               <h1 id="hero-title"><span className="wordmark">Z ҮЕИЙН</span><span className="hero-title">Сэтгэл зүйч</span></h1>
               <p>Сэтгэл санаагаа ойлгож, хичээлийн стрессээ зохицуулж, өөрийгөө илүү сайн танихад туслах орон зай.</p>
-              <div className="hero-actions"><a className="cta cta-primary" href="#modules">Модулиуд руу очих <ArrowDown size={17}/></a><a className="cta cta-secondary" href="#mood">Мэдрэмжээ анзаарах <Heart size={17}/></a></div>
+              <div className="hero-actions"><a className="cta cta-primary" href="#study">Сурч эхлэх <ArrowDown size={17}/></a><a className="cta cta-secondary" href="#mood">Мэдрэмжээ анзаарах <Heart size={17}/></a></div>
             </div>
           </section>
           <Home entries={views.slice(1)} />
           </div>
           <div id="theory" hidden={view !== "theory"}>
+            <nav className="view-jump wrap" aria-label="Онол, практикийн хэсгүүд"><a href="#mood">Сэтгэл санаа</a><a href="#study">Сурах хөтөлбөр</a><a href="#modules">12 модуль</a></nav>
           <section id="mood" className="mood-panel wrap" aria-labelledby="mood-title">
             <div className="mood-top">
               <div className="mood-copy"><span className="eyebrow"><Heart size={13}/> ӨДРИЙН ТЭМДЭГЛЭЛ</span><h2 id="mood-title">Өнөөдөр ямар байна?</h2></div>
@@ -145,6 +150,7 @@ export default function Index() {
             </div>
             <div className="mood-message" aria-live="polite"><Sparkles size={15}/><p>{mood ? `«${mood.quote}»` : "Одоо мэдэрч буй зүйлээ сонгоод, өөртөө зориулсан нэг өгүүлбэр уншаарай."}</p></div>
           </section>
+          <StudyPlan onOpen={(ref, button) => { opener.current = button; if (ref.kind === "module") setOpenModule(ref.index); else setOpenTopic(ref.index); }} />
           <section className="modules wrap" id="modules" aria-labelledby="modules-title">
             <div className="section-head">
               <div className="section-label"><span className="eyebrow"><BookOpen size={14}/> ӨӨРИЙГӨӨ ТАНИХ НЬ</span><span className="module-count">12 МОДУЛЬ</span></div>
@@ -169,6 +175,7 @@ export default function Index() {
         </main>
       </div>
       <footer className="site-footer wrap"><a className="brand" href="#home"><span className="brand-mark"><Sparkles size={17}/></span>Z үеийн сэтгэл зүйч</a><a className="footer-top" href="#top">Дээш очих <ArrowUp size={16}/></a></footer>
+      {openTopic !== null && <ResearchDialog key={`topic-${openTopic}`} item={researchTopics[openTopic]} index={openTopic} onClose={close}/>}
       {openModule !== null && <ModuleDialog key={openModule} item={modules[openModule]} index={openModule} onClose={close}/>}
     </div>
   );
