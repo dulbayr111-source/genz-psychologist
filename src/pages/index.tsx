@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, BookOpen, Check, CircleHelp, Frown, Heart, Laugh, Meh, RotateCcw, Smile, Sparkles, X, CloudRain, Brain, Globe, Microscope } from "lucide-react";
+import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, BookOpen, Check, CircleHelp, Frown, Heart, Laugh, Meh, RotateCcw, Smile, Sparkles, X, CloudRain, Brain, Globe, House, Microscope } from "lucide-react";
 import { modules, type StudyModule } from "./modules";
 import { BookLibrary } from "../components/book-library";
 import { FilmLibrary } from "../components/film-library";
+import { Home } from "../components/home";
 import { News } from "../components/news";
 import { Research } from "../components/research";
+import { organization } from "../data/organization";
 import { Theories } from "../components/theories";
 import { countTheories, theorySets } from "../data/theories";
 
@@ -16,8 +18,9 @@ const moods = [
   { name: "Гунигтай", icon: CloudRain, bg: "#e6effb", tone: "#42659b", quote: "Өнөөдөр хэцүү байж болно. Энэ мэдрэмжийг ганцаараа туулах албагүй — итгэдэг хүнтэйгээ ярилцаарай." },
 ];
 
-// Сайтын гурван хэсэг. anchors нь тухайн хэсэгт хамаарах холбоосууд.
+// Нүүр ба гурван үндсэн хэсэг. anchors нь тухайн хэсэгт хамаарах холбоосууд.
 const views = [
+  { id: "home", label: "Нүүр", hint: "Бидний тухай", icon: House, anchors: ["home", "about"] },
   { id: "theory", label: "Онол, практик", hint: "12 модуль, онол, дасгал", icon: Brain, anchors: ["theory", "mood", "modules"] },
   { id: "research", label: "Судалгаа", hint: "Арга зүй, SPSS, хэрэгсэл", icon: Microscope, anchors: ["research"] },
   { id: "knowledge", label: "Танин мэдэхүй", hint: "Мэдээ, ном, кино", icon: Globe, anchors: ["knowledge", "news", "books", "book-search", "films", "film-search"] },
@@ -26,7 +29,7 @@ type View = (typeof views)[number]["id"];
 const viewOf = (hash: string) => views.find(view => (view.anchors as readonly string[]).includes(hash.slice(1)))?.id;
 
 function useView() {
-  const [view, setView] = useState<View>(() => viewOf(location.hash) ?? "theory");
+  const [view, setView] = useState<View>(() => viewOf(location.hash) ?? "home");
   useEffect(() => {
     let frame = 0;
     const sync = () => {
@@ -116,10 +119,12 @@ export default function Index() {
     <div id="top" className="site">
       <div className="opening">
         <header className="site-header wrap">
-          <a className="brand" href="#top"><span className="brand-mark"><Sparkles size={18}/></span><span>Z үеийн сэтгэл зүйч</span></a>
-          <nav aria-label="Үндсэн цэс">{views.map(({ id, label }) => <a key={id} href={`#${id}`} aria-current={view === id ? "true" : undefined}>{label}</a>)}</nav>
+          <a className="brand" href="#home"><span className="brand-mark"><Sparkles size={18}/></span><span>Z үеийн сэтгэл зүйч</span></a>
+          <a className="header-org" href="#about">{organization.name}</a>
         </header>
         <main>
+          <nav className="view-tabs" aria-label="Сайтын хэсгүүд"><div className="wrap">{views.map(({ id, label, hint, icon: Icon }) => <a key={id} href={`#${id}`} aria-current={view === id ? "true" : undefined}><Icon size={22} aria-hidden="true"/><span><strong>{label}</strong><small>{hint}</small></span></a>)}</div></nav>
+          <div id="home" hidden={view !== "home"}>
           <section className="hero wrap" aria-labelledby="hero-title">
             <Orbits />
             <div className="hero-inner">
@@ -129,7 +134,8 @@ export default function Index() {
               <div className="hero-actions"><a className="cta cta-primary" href="#modules">Модулиуд руу очих <ArrowDown size={17}/></a><a className="cta cta-secondary" href="#mood">Мэдрэмжээ анзаарах <Heart size={17}/></a></div>
             </div>
           </section>
-          <nav className="view-tabs" aria-label="Сайтын хэсгүүд"><div className="wrap">{views.map(({ id, label, hint, icon: Icon }) => <a key={id} href={`#${id}`} aria-current={view === id ? "true" : undefined}><Icon size={22} aria-hidden="true"/><span><strong>{label}</strong><small>{hint}</small></span></a>)}</div></nav>
+          <Home entries={views.slice(1)} />
+          </div>
           <div id="theory" hidden={view !== "theory"}>
           <section id="mood" className="mood-panel wrap" aria-labelledby="mood-title">
             <div className="mood-top">
@@ -161,7 +167,7 @@ export default function Index() {
           <section className="support-band" aria-labelledby="support-title"><div className="support-inner wrap"><CircleHelp size={29}/><div><h2 id="support-title">Тусламж хүсэх нь хэвийн зүйл.</h2><p>Энэ апп нь онош тавихгүй, мэргэжлийн зөвлөгөөг орлохгүй. Хэцүү мэдрэмж удаан үргэлжилж, өдөр тутмын амьдралд нөлөөлж байвал сургуулийнхаа сэтгэл зүйч эсвэл эрүүл мэндийн мэргэжилтэнд хандаарай.</p></div></div></section>
         </main>
       </div>
-      <footer className="site-footer wrap"><a className="brand" href="#top"><span className="brand-mark"><Sparkles size={17}/></span>Z үеийн сэтгэл зүйч</a><a className="footer-top" href="#top">Дээш очих <ArrowUp size={16}/></a></footer>
+      <footer className="site-footer wrap"><a className="brand" href="#home"><span className="brand-mark"><Sparkles size={17}/></span>Z үеийн сэтгэл зүйч</a><a className="footer-top" href="#top">Дээш очих <ArrowUp size={16}/></a></footer>
       {openModule !== null && <ModuleDialog key={openModule} item={modules[openModule]} index={openModule} onClose={close}/>}
     </div>
   );
