@@ -44,3 +44,20 @@ npm run dev
 | `src/data/films.ts` | 100 кино |
 | `src/data/assistant.ts` | «Аппын туслах»-ын түлхүүр үг, хариулт |
 | `src/styles.css` | Өнгө, загвар |
+
+## Дэлхийн мэдээ ба утасны мэдэгдэл
+
+`scripts/news.mjs` нь RSS-ээс мэдээний гарчиг, холбоосыг 3 цаг тутам татна. Эх сурвалжаа тэр файлын `FEEDS` хэсгээс өөрчилнө.
+
+Өглөө бүрийн тоймыг Telegram-аар явуулах бол:
+
+1. Telegram дээр **@BotFather**-т `/newbot` бичиж бот үүсгэнэ.
+2. Нийтийн суваг (Channel) үүсгэж, ботоо админ болгоно.
+3. GitHub репо → **Settings → Secrets and variables → Actions → New repository secret** хэсэгт хоёр нууц нэмнэ:
+   - `TELEGRAM_BOT_TOKEN`: BotFather-ийн өгсөн токен
+   - `TELEGRAM_CHAT_ID`: сувгийн нэр, жишээ нь `@genz_psychology`
+4. `src/components/news.tsx` доторх `TELEGRAM_URL`-д сувгийн холбоосоо бичнэ.
+5. **Actions → Deploy to GitHub Pages → Run workflow** дээр «Telegram руу тоймыг одоо илгээх»-ийг сонгож туршина.
+
+Токеноо кодод эсвэл чатад хэзээ ч бүү бич.
+Репод 60 хоног өөрчлөлт ороогүй бол GitHub хуваарьт ажлыг зогсооно. **Actions** таб дээрээс дахин асаана.

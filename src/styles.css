@@ -3042,3 +3042,82 @@ button:focus-visible,a:focus-visible,input:focus-visible+span {
   font-size: 13px;
   line-height: 1.5;
 }
+
+/* Дэлхийн мэдээ */
+.news {
+  padding: 10px 0 64px;
+}
+.news-list {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 10px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.news-list a {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  height: 100%;
+  padding: 15px 16px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: inherit;
+  text-decoration: none;
+}
+.news-list a:hover {
+  background: var(--surface-hover);
+}
+.news-list strong {
+  display: block;
+  font-size: 15px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.news-list small {
+  display: block;
+  margin-top: 6px;
+  font-size: 13px;
+  color: #d0bfb1;
+}
+.news-list small b {
+  margin-left: 8px;
+  padding: 2px 7px;
+  border-radius: 5px;
+  background: var(--sun);
+  color: var(--action-ink);
+}
+.news-list svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--sun);
+}
+.news .library-access button {
+  min-height: 40px;
+}
+.news-empty {
+  margin: 16px 0 0;
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  font-size: 15px;
+}
+.news-telegram {
+  margin-top: 18px;
+}
+@media (max-width:760px) {
+  .news-list {
+    grid-template-columns: minmax(0,1fr);
+  }
+}
+@media (max-width:425px) {
+  .site-header nav {
+    flex-wrap: wrap;
+    gap: 2px 12px;
+    justify-content: flex-start;
+  }
+}
