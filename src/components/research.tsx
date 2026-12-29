@@ -1,6 +1,31 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { ArrowLeft, ArrowRight, Microscope, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, ChevronDown, Copy, Microscope, X } from "lucide-react";
 import { researchTopics, type ResearchTopic } from "../data/research";
+import { spssProcedures, type SpssProcedure } from "../data/spss";
+
+function Syntax({ code }: { code: string }) {
+  const [copied, setCopied] = useState<"" | "ok" | "fail">("");
+  async function copy() {
+    try { await navigator.clipboard.writeText(code); setCopied("ok"); } catch { setCopied("fail"); }
+  }
+  return <div className="spss-syntax">
+    <div><b>Syntax</b><button type="button" onClick={copy}>{copied === "ok" ? <Check size={14}/> : <Copy size={14}/>} <span aria-live="polite">{copied === "ok" ? "Хуулсан" : copied === "fail" ? "Гараар сонгож хуулна уу" : "Хуулах"}</span></button></div>
+    <pre><code>{code}</code></pre>
+  </div>;
+}
+
+function Procedure({ item }: { item: SpssProcedure }) {
+  return <details className="theory" open>
+    <summary><span><strong>{item.name}</strong><small>{item.use}</small></span><ChevronDown size={18} aria-hidden="true"/></summary>
+    <div className="theory-body">
+      <p className="spss-path">{item.path}</p>
+      <ol>{item.steps.map(step => <li key={step}>{step}</li>)}</ol>
+      <p><b>Үр дүн унших:</b> {item.read}</p>
+      {item.report && <p><b>Тайланд бичих:</b> {item.report}</p>}
+      <Syntax code={item.syntax}/>
+    </div>
+  </details>;
+}
 
 function ResearchDialog({ item, index, onClose }: { item: ResearchTopic; index: number; onClose: () => void }) {
   const dialog = useRef<HTMLDialogElement>(null);
@@ -24,6 +49,7 @@ function ResearchDialog({ item, index, onClose }: { item: ResearchTopic; index: 
           {part.text && <p>{part.text}</p>}
           {part.items && <ul>{part.items.map(text => <li key={text}>{text}</li>)}</ul>}
         </section>)}
+        {item.spss && <section><h3>Шинжилгээнүүд</h3><div className="spss-list">{spssProcedures.map(procedure => <Procedure key={procedure.name} item={procedure}/>)}</div></section>}
         {item.table && <div className="research-table"><table>
           <thead><tr>{item.table.head.map((cell, i) => <th key={i} scope="col">{cell}</th>)}</tr></thead>
           <tbody>{item.table.rows.map(row => <tr key={row[0]}>{row.map((cell, i) => <td key={i}>{cell}</td>)}</tr>)}</tbody>
@@ -82,6 +108,7 @@ function TestChooser() {
   const [paired, setPaired] = useState(false);
   const [normal, setNormal] = useState(true);
   const result = pickTest(goal, paired, normal);
+  const spss = spssProcedures.find(item => item.name === result.name);
   return <section className="research-tool" aria-labelledby="chooser-title">
     <h3 id="chooser-title">Ямар статистик тест сонгох вэ?</h3>
     <div className="library-filters">
@@ -89,7 +116,7 @@ function TestChooser() {
       {(goal === "two" || goal === "many") && <label htmlFor="test-paired">Оролцогчид<select id="test-paired" value={paired ? "same" : "different"} onChange={e => setPaired(e.target.value === "same")}><option value="different">Өөр хүмүүс</option><option value="same">Нэг хүмүүс</option></select></label>}
       {goal !== "category" && goal !== "predict" && <label htmlFor="test-normal">Тархалт<select id="test-normal" value={normal ? "yes" : "no"} onChange={e => setNormal(e.target.value === "yes")}><option value="yes">Хэвийн</option><option value="no">Хэвийн бус, эрэмбийн</option></select></label>}
     </div>
-    <div className="research-answer" aria-live="polite"><strong>{result.name}</strong><p>{result.when}</p></div>
+    <div className="research-answer" aria-live="polite"><strong>{result.name}</strong><p>{result.when}</p>{spss && <p><b>SPSS дээр:</b> {spss.path}</p>}</div>
     <p className="research-note">Энэ бол эхний чиглүүлэг. Тестийн нөхцөлүүдийг шалгаж, удирдагч багшаараа батлуулаарай.</p>
   </section>;
 }

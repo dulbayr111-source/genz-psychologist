@@ -1,10 +1,11 @@
-import { BarChart3, ClipboardList, Compass, FileText, FlaskConical, Layers, Lightbulb, Scale, ShieldCheck, Users } from "lucide-react";
+import { BarChart3, ClipboardList, Compass, FileText, FlaskConical, Layers, Lightbulb, Scale, ShieldCheck, Table2, Terminal, Users } from "lucide-react";
 
 type Part = { title: string; text?: string; items?: readonly string[] };
 export type ResearchTopic = {
   title: string; icon: typeof Compass; bg: string; tone: string; desc: string; intro: string;
   parts: readonly Part[];
   table?: { head: readonly string[]; rows: readonly (readonly string[])[] };
+  spss?: boolean;
   example: string; mistakes: readonly string[]; task: string;
 };
 
@@ -151,5 +152,32 @@ export const researchTopics: readonly ResearchTopic[] = [
     example: "Huntley, C. D., et al. (2019). The efficacy of interventions for test-anxious university students. Journal of Anxiety Disorders, 63, 36–50.",
     mistakes: ["Үр дүнгийн хэсэгт санаа бодлоо холих.", "Уншаагүй эх сурвалжийг эшлэх.", "Хязгаарлалтаа нуух."],
     task: "Судалгааныхаа хураангуйг зорилго, арга, үр дүн, дүгнэлт гэсэн дөрвөн өгүүлбэрээр бич.",
+  },
+  {
+    title: "SPSS: эхлэх ба өгөгдөл оруулах", icon: Table2, bg: "#e1f3f6", tone: "#246977",
+    desc: "Цонхнууд, хувьсагч тодорхойлох, Excel оруулах, өгөгдөл цэвэрлэх.",
+    intro: "SPSS бол товч, цэсээр статистик шинжилгээ хийдэг програм. Шинжилгээнээс өмнө хувьсагчдаа зөв тодорхойлж, өгөгдлөө цэвэрлэх нь хамгийн чухал.",
+    parts: [
+      { title: "Дөрвөн цонх", items: ["Data View: нэг мөр нэг оролцогч, нэг багана нэг хувьсагч.", "Variable View: хувьсагчийн нэр, төрөл, утгыг тодорхойлно.", "Output: хүснэгт, график, үр дүн.", "Syntax: командаа бичиж хадгалан, дахин ажиллуулна."] },
+      { title: "Excel, Google Forms-оос оруулах", items: ["Google Forms-ийн хариуг Excel (.xlsx) болгон татна.", "Эхний мөрөнд богино латин нэр өгнө: age, gender, q1, q2.", "Бичвэр хариуг тоон код болгоно.", "File → Import Data → Excel сонгож, «Read variable names from first row»-г тэмдэглэнэ."] },
+      { title: "Өгөгдөл цэвэрлэх", items: ["Frequencies-ээр боломжгүй утгыг (5 түвшинтэй асуултад 55) хайна.", "Дутуу утгыг Missing баганад тодорхойлно, жишээ нь 99.", "Давхардсан хариуг Data → Identify Duplicate Cases-ээр шалгана.", "Анхны файлаа хэвээр үлдээж, хуулбар дээр ажиллана."] },
+      { title: "Хадгалах", text: "Өгөгдөл .sav, үр дүн .spv, команд .sps файлтай. Гурвууланг нь хадгал." },
+      { title: "SPSS байхгүй бол", text: "SPSS төлбөртэй програм. Эхлээд сургуулийнхаа лиценз, компьютерийн лабораторийг асуу. Үнэгүй хувилбарууд: SPSS-тэй төстэй PSPP, мөн JASP, jamovi. Хууль бус хувилбар вирус, өгөгдөл алдах эрсдэлтэй." },
+    ],
+    table: { head: ["Variable View", "Юу бичих", "Жишээ"], rows: [["Name", "Зайгүй богино нэр", "gender"], ["Label", "Бүтэн тайлбар", "Оролцогчийн хүйс"], ["Values", "Кодын утга", "1 = Эрэгтэй, 2 = Эмэгтэй"], ["Missing", "Дутуу утгын код", "99"], ["Measure", "Nominal, Ordinal, Scale", "Nominal"]] },
+    example: "200 оюутны Google Forms хариуг Excel болгож татаад, хүйсийг 1, 2 гэж кодлож, SPSS-д оруулан Values-д утгыг нь бичих.",
+    mistakes: ["Нэг нүдэнд хоёр хариу бичих.", "Measure-ийг буруу сонгох.", "99 гэсэн дутуу утгыг тодорхойлохгүй орхиж, дундажид оруулах.", "Урвуу асуултыг хөрвүүлэхээ мартах."],
+    task: "Таван зохиомол оролцогч, дөрвөн хувьсагчтай файл үүсгэж, Values, Measure-ийг нь бөглө.",
+  },
+  {
+    title: "SPSS: шинжилгээ хийх", icon: Terminal, bg: "#fbe9ef", tone: "#a33c69", spss: true,
+    desc: "17 шинжилгээ: цэсний зам, алхам, үр дүн унших, тайланд бичих.",
+    intro: "Шинжилгээ бүрд хаана дарах, аль тоог харах, тайландаа яаж бичихийг харууллаа. Цэсний нэр хувилбараас хамаарч бага зэрэг өөр байж болно.",
+    parts: [
+      { title: "Санамж", items: ["SPSS Sig. = .000 гэж харуулбал p < .001 гэж бич.", "Доорх тайлангийн тоонууд зохиомол жишээ.", "Syntax ашиглахдаа хувьсагчийн нэрийг өөрийнхөөрөө солино. File → New → Syntax цонхонд буулгаад Run дарна.", "Sig. ≤ .05 эсэхээс гадна нөлөөний хэмжээг заавал бич."] },
+    ],
+    example: "Хоёр бүлгийн стрессийг харьцуулах: Descriptives → Explore (хэвийн эсэх) → Reliability (альфа) → Independent-Samples T Test.",
+    mistakes: ["Output-ын бүх хүснэгтийг тайланд хуулж тавих.", "Levene's Test-ийг t тестийн үр дүн гэж унших.", "Нөхцөлийг шалгалгүй тест хийх."],
+    task: "Өөрийн өгөгдөл дээр Descriptives, Explore хоёрыг хийж, гарсан үр дүнг хоёр өгүүлбэрээр бич.",
   },
 ];

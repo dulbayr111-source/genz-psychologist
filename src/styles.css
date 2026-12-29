@@ -2985,3 +2985,60 @@ button:focus-visible,a:focus-visible,input:focus-visible+span {
     grid-template-columns: minmax(0,1fr);
   }
 }
+.research-answer b {
+  color: var(--sun-light);
+}
+.spss-list .theory+.theory {
+  margin-top: 8px;
+}
+.research-body .theory-body ol {
+  margin: 0;
+  padding-left: 22px;
+  list-style: decimal;
+}
+.research-body .spss-path {
+  padding: 9px 12px;
+  border-radius: 6px;
+  background: var(--warm-wash);
+  color: var(--sun-light);
+  font-weight: 700;
+}
+.spss-syntax {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.spss-syntax>div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 2px 4px 2px 12px;
+  background: var(--warm-wash);
+  font-size: 13px;
+}
+.spss-syntax button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--sun-light);
+  font: inherit;
+  font-weight: 700;
+}
+.spss-syntax button:hover {
+  background: var(--surface-hover);
+}
+.spss-syntax pre {
+  margin: 0;
+  padding: 11px 12px;
+  overflow-x: auto;
+  background: var(--surface-deep);
+  font-family: Consolas,Menlo,monospace;
+  font-size: 13px;
+  line-height: 1.5;
+}
