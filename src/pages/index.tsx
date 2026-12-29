@@ -3,6 +3,7 @@ import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, BookOpen, Check, CircleHelp,
 import { modules, type StudyModule } from "./modules";
 import { BookLibrary } from "../components/book-library";
 import { FilmLibrary } from "../components/film-library";
+import { AccountButton } from "../components/account";
 import { Home } from "../components/home";
 import { News } from "../components/news";
 import { Research } from "../components/research";
@@ -120,7 +121,7 @@ export default function Index() {
       <div className="opening">
         <header className="site-header wrap">
           <a className="brand" href="#home"><span className="brand-mark"><Sparkles size={18}/></span><span>Z үеийн сэтгэл зүйч</span></a>
-          <a className="header-org" href="#about">{organization.name}</a>
+          <div className="header-side"><a className="header-org" href="#about">{organization.name}</a><AccountButton /></div>
         </header>
         <main>
           <nav className="view-tabs" aria-label="Сайтын хэсгүүд"><div className="wrap">{views.map(({ id, label, hint, icon: Icon }) => <a key={id} href={`#${id}`} aria-current={view === id ? "true" : undefined}><Icon size={22} aria-hidden="true"/><span><strong>{label}</strong><small>{hint}</small></span></a>)}</div></nav>

@@ -61,3 +61,12 @@ npm run dev
 
 Токеноо кодод эсвэл чатад хэзээ ч бүү бич.
 Репод 60 хоног өөрчлөлт ороогүй бол GitHub хуваарьт ажлыг зогсооно. **Actions** таб дээрээс дахин асаана.
+
+## Нэвтрэх хэсгийг асаах (Firebase)
+
+1. [console.firebase.google.com](https://console.firebase.google.com) дээр төсөл үүсгэнэ.
+2. **Authentication → Sign-in method** хэсэгт **Email/Password** ба **Google**-ийг асаана.
+3. **Authentication → Settings → Authorized domains** хэсэгт сайтын хаягаа (`<нэр>.github.io`) нэмнэ.
+4. **Project settings → Your apps → Web** апп үүсгэж, гарсан `firebaseConfig`-ийн утгуудыг `src/data/firebase.ts`-д хуулна.
+
+Service account-ийн түлхүүр (JSON файл) бол нууц. Түүнийг кодод хэзээ ч бүү оруул.
