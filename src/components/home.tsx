@@ -1,5 +1,5 @@
-import { ArrowRight, Building2, type LucideIcon } from "lucide-react";
-import { organization as org } from "../data/organization";
+import { ArrowRight, Building2, Check, type LucideIcon } from "lucide-react";
+import { membership, organization as org } from "../data/organization";
 
 type Entry = { id: string; label: string; hint: string; icon: LucideIcon };
 
@@ -19,6 +19,14 @@ export function Home({ entries }: { entries: readonly Entry[] }) {
       </div>
       <div className="about-points">{org.sections.map(({ title, text }) => <div key={title}><h3>{title}</h3><p>{text}</p></div>)}</div>
     </section>
+    {!membership.open && <section className="membership wrap" id="membership" aria-labelledby="membership-title">
+      <div className="section-label"><h2 id="membership-title">Гишүүнчлэл</h2><span className="module-count">БЭЛТГЭЖ БАЙНА</span></div>
+      <p>Гишүүнчлэл хараахан нээгдээгүй, одоогоор төлбөр авахгүй. Үндсэн мэдлэг үргэлж үнэгүй байна.</p>
+      <div>
+        <div><h3>Үнэгүй</h3><p>Хүн бүрд, бүртгэлгүйгээр</p><ul>{membership.free.map(text => <li key={text}><Check size={17} aria-hidden="true"/>{text}</li>)}</ul></div>
+        <div className="is-member"><h3>Гишүүн</h3><p>{membership.price || "Сар бүрийн төлбөр. Үнийг дараа зарлана."}</p><ul>{membership.member.map(text => <li key={text}><Check size={17} aria-hidden="true"/>{text}</li>)}</ul></div>
+      </div>
+    </section>}
     <section className="entries wrap" aria-labelledby="entries-title">
       <h2 id="entries-title">Хаанаас эхлэх вэ?</h2>
       <div>{entries.map(({ id, label, hint, icon: Icon }) => <a key={id} href={`#${id}`}><Icon size={26} aria-hidden="true"/><strong>{label}</strong><span>{hint}</span><ArrowRight size={18} aria-hidden="true"/></a>)}</div>
