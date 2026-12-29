@@ -3,6 +3,7 @@ import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, ArrowUpRight, BookOpen, Chec
 import { modules, type StudyModule } from "./modules";
 import { BookLibrary } from "../components/book-library";
 import { FilmLibrary } from "../components/film-library";
+import { Research } from "../components/research";
 import { Theories } from "../components/theories";
 import { countTheories, theorySets } from "../data/theories";
 
@@ -86,7 +87,7 @@ export default function Index() {
       <div className="opening">
         <header className="site-header wrap">
           <a className="brand" href="#top"><span className="brand-mark"><Sparkles size={18}/></span><span>Z үеийн сэтгэл зүйч</span></a>
-          <nav aria-label="Үндсэн цэс"><a href="#modules">Модулиуд</a><a href="#books">100 ном</a><a href="#films">100 кино</a><a className="nav-mood" href="#mood">Сэтгэл санаа <ArrowUpRight size={14}/></a></nav>
+          <nav aria-label="Үндсэн цэс"><a href="#modules">Модулиуд</a><a href="#research">Судалгаа</a><a href="#books">100 ном</a><a href="#films">100 кино</a><a className="nav-mood" href="#mood">Сэтгэл санаа <ArrowUpRight size={14}/></a></nav>
         </header>
         <main>
           <section className="hero wrap" aria-labelledby="hero-title">
@@ -117,6 +118,7 @@ export default function Index() {
               <span className="card-action">Модуль нээх · {countTheories(theorySets[i])} онол <ArrowRight size={16}/></span>
             </button>)}</div>
           </section>
+          <Research />
           <BookLibrary />
           <FilmLibrary />
           <section className="support-band" aria-labelledby="support-title"><div className="support-inner wrap"><CircleHelp size={29}/><div><h2 id="support-title">Тусламж хүсэх нь хэвийн зүйл.</h2><p>Энэ апп нь онош тавихгүй, мэргэжлийн зөвлөгөөг орлохгүй. Хэцүү мэдрэмж удаан үргэлжилж, өдөр тутмын амьдралд нөлөөлж байвал сургуулийнхаа сэтгэл зүйч эсвэл эрүүл мэндийн мэргэжилтэнд хандаарай.</p></div></div></section>

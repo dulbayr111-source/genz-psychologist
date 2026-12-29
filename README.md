@@ -39,6 +39,7 @@ npm run dev
 | `src/pages/modules.ts` | 12 модулийн текст, асуулт |
 | `src/pages/index.tsx` | Нүүр хуудас, сэтгэл санааны хэсэг |
 | `src/data/theories/` | Модуль бүрийн онолууд (`m01.ts` – `m12.ts`) |
+| `src/data/research.ts` | Судалгааны арга зүйн 10 сэдэв |
 | `src/data/books.ts` | 100 ном |
 | `src/data/films.ts` | 100 кино |
 | `src/data/assistant.ts` | «Аппын туслах»-ын түлхүүр үг, хариулт |
