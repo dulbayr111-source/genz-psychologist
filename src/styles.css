@@ -2759,3 +2759,113 @@ button:focus-visible,a:focus-visible,input:focus-visible+span {
   padding-top: .2em;
   margin-top: -.2em;
 }
+
+/* Стрессийн онолууд */
+.theories {
+  margin-top: 30px;
+}
+.theories p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.theory-group {
+  margin-top: 22px;
+}
+.theory-group h4 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--sun-light);
+}
+.theory-group>p {
+  margin-bottom: 10px;
+  opacity: .8;
+}
+.theory {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.theory+.theory {
+  margin-top: 8px;
+}
+.theory summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 48px;
+  padding: 11px 14px;
+  cursor: pointer;
+  list-style: none;
+  border-radius: 8px;
+}
+.theory summary::-webkit-details-marker {
+  display: none;
+}
+.theory summary:hover {
+  background: var(--surface-hover);
+}
+.theory summary:focus-visible {
+  outline: 2px solid var(--sun);
+  outline-offset: 2px;
+}
+.theory summary strong,.theory summary small {
+  display: block;
+}
+.theory summary strong {
+  font-size: 15px;
+  line-height: 1.4;
+}
+.theory summary small {
+  margin-top: 2px;
+  font-size: 13px;
+  opacity: .75;
+}
+.theory summary svg {
+  flex: none;
+  color: var(--sun);
+}
+.theory[open] summary svg {
+  transform: rotate(180deg);
+}
+.theory-body {
+  display: grid;
+  gap: 10px;
+  padding: 4px 14px 15px;
+}
+.theory-body ul {
+  margin: 0;
+  padding-left: 20px;
+  list-style: disc;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.theory-body b {
+  color: var(--sun-light);
+}
+.theory-body .theory-source {
+  font-size: 13px;
+  opacity: .85;
+}
+.theory-source a {
+  color: var(--sun-light);
+  text-decoration: underline;
+  white-space: nowrap;
+}
+.theory-source svg {
+  display: inline;
+}
+.theory-body .theory-idea {
+  font-size: 15px;
+  font-weight: 700;
+}
+.theory-body h5 {
+  margin: 4px 0 -4px;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--sun-light);
+}
+.theory-group>h4+.theory {
+  margin-top: 10px;
+}

@@ -3,6 +3,8 @@ import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, ArrowUpRight, BookOpen, Chec
 import { modules, type StudyModule } from "./modules";
 import { BookLibrary } from "../components/book-library";
 import { FilmLibrary } from "../components/film-library";
+import { Theories } from "../components/theories";
+import { countTheories, theorySets } from "../data/theories";
 
 const moods = [
   { name: "Баяртай", icon: Laugh, bg: "#fff2d8", tone: "#815816", quote: "Сайхан мөчөө түр азнаад анзаар. Чамд юу баяр авчирсныг санах нь үнэ цэнтэй." },
@@ -53,6 +55,7 @@ function ModuleDialog({ item, index, onClose }: { item: StudyModule; index: numb
             </div>
             <p className="quiz-note">Энэ бол өөрийгөө ажиглах дасгал бөгөөд оношилгоо биш.</p>
           </section>
+          <Theories set={theorySets[index]} />
           <button className="back-btn final-back" onClick={onClose}><ArrowLeft size={17}/> Буцах</button>
         </div>
       </article>
@@ -111,7 +114,7 @@ export default function Index() {
             <div className="module-grid">{modules.map(({ title, icon: Icon, bg, tone, desc }, i) => <button key={title} className="module-card" aria-haspopup="dialog" style={{ "--card": bg, "--tone": tone } as CSSProperties} onClick={e => { opener.current = e.currentTarget; setOpenModule(i); }}>
               <span className="card-top"><span className="module-icon"><Icon size={23}/></span><span className="card-number">МОДУЛЬ {String(i + 1).padStart(2, "0")}</span></span>
               <span className="card-title">{title}</span><span className="card-desc">{desc}</span>
-              <span className="card-action">Модуль нээх <ArrowRight size={16}/></span>
+              <span className="card-action">Модуль нээх · {countTheories(theorySets[i])} онол <ArrowRight size={16}/></span>
             </button>)}</div>
           </section>
           <BookLibrary />
