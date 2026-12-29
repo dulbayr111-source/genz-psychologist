@@ -23,8 +23,8 @@ export function Home({ entries }: { entries: readonly Entry[] }) {
       <div className="section-label"><h2 id="membership-title">Гишүүнчлэл</h2><span className="module-count">БЭЛТГЭЖ БАЙНА</span></div>
       <p>Гишүүнчлэл хараахан нээгдээгүй, одоогоор төлбөр авахгүй. Үндсэн мэдлэг үргэлж үнэгүй байна.</p>
       <div>
-        <div><h3>Үнэгүй</h3><p>Хүн бүрд, бүртгэлгүйгээр</p><ul>{membership.free.map(text => <li key={text}><Check size={17} aria-hidden="true"/>{text}</li>)}</ul></div>
-        <div className="is-member"><h3>Гишүүн</h3><p>{membership.price || "Сар бүрийн төлбөр. Үнийг дараа зарлана."}</p><ul>{membership.member.map(text => <li key={text}><Check size={17} aria-hidden="true"/>{text}</li>)}</ul></div>
+        <div><h3>Үнэгүй</h3><p className="membership-price">0₮</p><ul>{membership.free.map(text => <li key={text}><Check size={17} aria-hidden="true"/>{text}</li>)}</ul></div>
+        <div className="is-member"><h3>Гишүүн</h3>{membership.price ? <p className="membership-price">{membership.price}</p> : <p>Сар бүрийн төлбөр. Үнийг дараа зарлана.</p>}<ul>{membership.member.map(text => <li key={text}><Check size={17} aria-hidden="true"/>{text}</li>)}</ul></div>
       </div>
     </section>}
     <section className="entries wrap" aria-labelledby="entries-title">

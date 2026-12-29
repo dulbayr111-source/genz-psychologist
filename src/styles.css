@@ -3430,3 +3430,11 @@ button:focus-visible,a:focus-visible,input:focus-visible+span {
     grid-template-columns: minmax(0,1fr);
   }
 }
+.membership .membership-price {
+  margin-top: 4px;
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -.03em;
+  color: #fff6ec;
+}
