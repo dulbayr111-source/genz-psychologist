@@ -6,6 +6,7 @@ import { FilmLibrary } from "../components/film-library";
 import { AccountButton } from "../components/account";
 import { Home } from "../components/home";
 import { News } from "../components/news";
+import { Papers } from "../components/papers";
 import { Research, ResearchDialog } from "../components/research";
 import { organization } from "../data/organization";
 import { StudyPlan } from "../components/study-plan";
@@ -25,7 +26,7 @@ const moods = [
 const views = [
   { id: "home", label: "Нүүр", hint: "Бидний тухай", icon: House, anchors: ["home", "about", "membership"] },
   { id: "theory", label: "Онол, практик", hint: "Хөтөлбөр, модуль, онол", icon: Brain, anchors: ["theory", "mood", "study", "modules"] },
-  { id: "research", label: "Судалгаа", hint: "Арга зүй, SPSS, хэрэгсэл", icon: Microscope, anchors: ["research"] },
+  { id: "research", label: "Судалгаа", hint: "Арга зүй, SPSS, өгүүлэл", icon: Microscope, anchors: ["research", "papers", "research-tools"] },
   { id: "knowledge", label: "Танин мэдэхүй", hint: "Мэдээ, ном, кино", icon: Globe, anchors: ["knowledge", "news", "books", "book-search", "films", "film-search"] },
 ] as const;
 type View = (typeof views)[number]["id"];
@@ -164,7 +165,11 @@ export default function Index() {
             </button>)}</div>
           </section>
           </div>
-          <div hidden={view !== "research"}><Research /></div>
+          <div hidden={view !== "research"}>
+            <nav className="view-jump wrap" aria-label="Судалгааны хэсгүүд"><a href="#research">Арга зүй, SPSS</a><a href="#research-tools">Тооцоолуур</a><a href="#papers">Судалгааны бичвэр</a></nav>
+            <Research />
+            <Papers />
+          </div>
           <div id="knowledge" hidden={view !== "knowledge"}>
             <nav className="view-jump wrap" aria-label="Танин мэдэхүйн хэсгүүд"><a href="#news">Мэдээ</a><a href="#books">100 ном</a><a href="#films">100 кино</a></nav>
             <News />

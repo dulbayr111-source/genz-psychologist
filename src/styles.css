@@ -3976,3 +3976,40 @@ button:focus-visible,a:focus-visible,input:focus-visible+span {
     padding: 2px 13px 14px;
   }
 }
+
+/* Судалгааны бичвэр */
+#papers,#research-tools {
+  scroll-margin-top: 104px;
+}
+.papers {
+  padding: 0 0 64px;
+}
+.papers-filters {
+  grid-template-columns: minmax(0,1.6fr) minmax(0,1fr);
+}
+.papers-count {
+  margin: 14px 0 10px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--sun-light);
+}
+.papers-list .theory {
+  background: var(--surface);
+}
+.papers .theory-body p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+}
+.papers .theory-body .papers-original {
+  font-style: italic;
+  color: #d0bfb1;
+}
+.papers .theory-body .theory-source {
+  font-size: 14px;
+}
+.papers .papers-note {
+  margin: 16px 0 0;
+  font-size: 14px;
+  line-height: 1.6;
+}

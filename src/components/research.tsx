@@ -136,7 +136,7 @@ export function Research() {
       <span className="card-title">{title}</span><span className="card-desc">{desc}</span>
       <span className="card-action">Сэдэв нээх <ArrowRight size={16}/></span>
     </button>)}</div>
-    <div className="research-tools"><SampleSize/><TestChooser/></div>
+    <div className="research-tools" id="research-tools"><SampleSize/><TestChooser/></div>
     {open !== null && <ResearchDialog key={open} item={researchTopics[open]} index={open} onClose={close}/>}
   </section>;
 }
