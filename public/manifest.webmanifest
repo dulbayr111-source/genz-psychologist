@@ -21,10 +21,48 @@
       "purpose": "any"
     },
     {
-      "src": "icon-512.png",
+      "src": "icon-maskable.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
+    }
+  ],
+  "id": "./",
+  "description": "Оюутнуудад зориулсан сэтгэл зүйн 12 модуль, онол, судалгааны арга зүй.",
+  "categories": [
+    "education",
+    "health"
+  ],
+  "shortcuts": [
+    {
+      "name": "12 модуль",
+      "url": "./#modules",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Судалгаа",
+      "url": "./#research",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Мэдээ",
+      "url": "./#news",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
     }
   ]
 }

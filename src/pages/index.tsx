@@ -24,7 +24,7 @@ const moods = [
 
 // Нүүр ба гурван үндсэн хэсэг. anchors нь тухайн хэсэгт хамаарах холбоосууд.
 const views = [
-  { id: "home", label: "Нүүр", hint: "Бидний тухай", icon: House, anchors: ["home", "about", "membership"] },
+  { id: "home", label: "Нүүр", hint: "Бидний тухай", icon: House, anchors: ["home", "about", "install", "membership"] },
   { id: "theory", label: "Онол, практик", hint: "Хөтөлбөр, модуль, онол", icon: Brain, anchors: ["theory", "mood", "study", "modules"] },
   { id: "research", label: "Судалгаа", hint: "Арга зүй, SPSS, өгүүлэл", icon: Microscope, anchors: ["research", "papers", "research-tools"] },
   { id: "knowledge", label: "Танин мэдэхүй", hint: "Мэдээ, ном, кино", icon: Globe, anchors: ["knowledge", "news", "books", "book-search", "films", "film-search"] },

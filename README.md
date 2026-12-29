@@ -40,6 +40,7 @@ npm run dev
 | `src/pages/index.tsx` | Нүүр хуудас, сэтгэл санааны хэсэг |
 | `src/data/theories/` | Модуль бүрийн онолууд (`m01.ts` – `m12.ts`) |
 | `src/data/study.ts` | Сурах хөтөлбөрийн нээлттэй хэсэг. Гишүүний агуулгыг энд бүү оруул |
+| `sw.template.js`, `src/lib/install.ts` | Утсандаа суулгах, интернэтгүй ажиллах |
 | `src/data/papers.ts` | Судалгааны өгүүллийн монгол тойм |
 | `src/data/research.ts` | Судалгааны арга зүйн 10 сэдэв |
 | `src/data/books.ts` | 100 ном |

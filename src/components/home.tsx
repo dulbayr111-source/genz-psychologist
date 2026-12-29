@@ -1,4 +1,5 @@
 import { ArrowRight, Building2, Check, type LucideIcon } from "lucide-react";
+import { InstallApp } from "./install-app";
 import { membership, organization as org } from "../data/organization";
 
 type Entry = { id: string; label: string; hint: string; icon: LucideIcon };
@@ -19,6 +20,7 @@ export function Home({ entries }: { entries: readonly Entry[] }) {
       </div>
       <div className="about-points">{org.sections.map(({ title, text }) => <div key={title}><h3>{title}</h3><p>{text}</p></div>)}</div>
     </section>
+    <InstallApp />
     {!membership.open && <section className="membership wrap" id="membership" aria-labelledby="membership-title">
       <div className="section-label"><h2 id="membership-title">Гишүүнчлэл</h2><span className="module-count">БЭЛТГЭЖ БАЙНА</span></div>
       <p>Гишүүнчлэл хараахан нээгдээгүй, одоогоор төлбөр авахгүй. Үндсэн мэдлэг үргэлж үнэгүй байна.</p>
