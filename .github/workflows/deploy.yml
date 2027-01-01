@@ -38,10 +38,19 @@ jobs:
       - name: Мэдээ татах
         run: node scripts/news.mjs
       - run: npm run build
+      - name: Сайтыг угсрах
+        # Үндсэн хаяг: Generation Z Psychologist апп (app/index.html). Хуучин сайт /old/ хаяг дээр.
+        run: |
+          mkdir -p site/app
+          mv dist site/old
+          cp app/index.html site/index.html
+          cp app/index.html site/app/index.html
+          cp public/favicon.svg site/favicon.svg
+          cp public/favicon.svg site/app/favicon.svg
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: dist
+          path: site
       - id: deployment
         uses: actions/deploy-pages@v4
       - name: Telegram мэдэгдэл

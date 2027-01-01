@@ -1,7 +1,7 @@
 import { Download, Smartphone } from "lucide-react";
 import { framed, inAppBrowser, install, platform, standalone, useInstall } from "../lib/install";
 
-const SITE = "https://dulbayr111-source.github.io/genz-psychologist/";
+const SITE = "https://dulbayr111-source.github.io/genz-psychologist/old/";
 const guides = {
   android: { title: "Android", steps: ["Сайтыг Chrome хөтчөөр нээнэ.", "Баруун дээд булангийн ⋮ цэсийг дарна.", "«Add to Home screen» эсвэл «Install app» (Суулгах)-ыг сонгоно."] },
   ios: { title: "iPhone, iPad", steps: ["Сайтыг Safari хөтчөөр нээнэ.", "Хуваалцах (Share) товч буюу дээшээ сумтай дөрвөлжинг дарна.", "«Add to Home Screen»-ийг сонгоод «Add» дарна."] },

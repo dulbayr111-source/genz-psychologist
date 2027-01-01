@@ -42,7 +42,8 @@ async function get(url) {
 
 const siteUrl = () => {
   const [owner, repo] = (process.env.GITHUB_REPOSITORY ?? "").split("/");
-  return owner && repo ? `https://${owner}.github.io/${repo}/` : null;
+  // Энэ сайт /old/ хаяг дээр байрладаг. Үндсэн хаягт Generation Z Psychologist апп бий.
+  return owner && repo ? `https://${owner}.github.io/${repo}/old/` : null;
 };
 
 // Эх сурвалж түр унасан үед өмнөх мэдээг хэвээр үлдээнэ.
